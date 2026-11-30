@@ -17,3 +17,8 @@ output "employee_portal_client_id" {
   description = "Client ID of the NovaLab Employee Portal"
   value       = azuread_application.employee_portal.client_id
 }
+
+output "hr_api_client_id" {
+  description = "Client ID of the NovaLab HR API"
+  value       = azuread_application.hr_api.client_id
+}
