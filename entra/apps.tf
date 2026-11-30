@@ -28,15 +28,15 @@ resource "azuread_application" "employee_portal" {
     resource_access {
       id   = local.graph_user_read
       type = "Scope"
+    }
+  }
 
-      required_resource_access {
-        resource_app_id = azuread_application.hr_api.client_id
+  required_resource_access {
+    resource_app_id = azuread_application.hr_api.client_id
 
-        resource_access {
-          id   = random_uuid.hr_api_employees_read.result
-          type = "Scope"
-        }
-      }
+    resource_access {
+      id   = random_uuid.hr_api_employees_read.result
+      type = "Scope"
     }
   }
 }
